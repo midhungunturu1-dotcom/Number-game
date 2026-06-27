@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Number Guessing Game</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="background-glow glow-one"></div>
+    <div class="background-glow glow-two"></div>
+
+    <main class="game-shell">
+      <section class="hero-card">
+        <div class="hero-copy">
+          <p class="eyebrow">Interactive Challenge</p>
+          <h1>Number Guessing Game</h1>
+          <p>
+            Crack the secret number between 1 and 100. You have 10 chances,
+            and every round rewards you with points.
+          </p>
+        </div>
+        <div class="hero-badge">
+          <span>🎯</span>
+          <small>1 to 100</small>
+        </div>
+      </section>
+
+      <section class="stats-grid" aria-label="Game statistics">
+        <article class="stat-card">
+          <p class="stat-label">Total Score</p>
+          <p class="stat-value" id="scoreValue">0</p>
+        </article>
+        <article class="stat-card">
+          <p class="stat-label">Attempts Left</p>
+          <p class="stat-value" id="attemptsValue">10</p>
+        </article>
+        <article class="stat-card">
+          <p class="stat-label">Current Round</p>
+          <p class="stat-value" id="roundValue">1</p>
+        </article>
+        <article class="stat-card">
+          <p class="stat-label">Rounds Won</p>
+          <p class="stat-value" id="roundsWonValue">0</p>
+        </article>
+        <article class="stat-card">
+          <p class="stat-label">Rounds Played</p>
+          <p class="stat-value" id="roundsPlayedValue">0</p>
+        </article>
+        <article class="stat-card">
+          <p class="stat-label">Best Score</p>
+          <p class="stat-value" id="bestScoreValue">0</p>
+        </article>
+        <article class="stat-card">
+          <p class="stat-label">Last Guess</p>
+          <p class="stat-value" id="lastGuessValue">—</p>
+        </article>
+      </section>
+
+      <section class="play-card">
+        <div class="play-header">
+          <h2>Make Your Guess</h2>
+          <p id="roundStatus">Round 1 • 10 attempts available</p>
+        </div>
+
+        <form id="guessForm" class="guess-form">
+          <label class="sr-only" for="guessInput">Enter your guess</label>
+          <input
+            id="guessInput"
+            name="guess"
+            type="number"
+            min="1"
+            max="100"
+            step="1"
+            placeholder="Enter a number from 1 to 100"
+            autocomplete="off"
+          />
+
+          <div class="button-row">
+            <button type="submit" class="primary-btn">Guess</button>
+            <button type="button" id="newRoundBtn" class="secondary-btn">
+              New Round
+            </button>
+            <button type="button" id="resetBtn" class="ghost-btn">
+              Reset Game
+            </button>
+          </div>
+        </form>
+
+        <div class="message-block" aria-live="polite">
+          <p id="resultMessage" class="result-message">
+            Start the game by entering a guess.
+          </p>
+          <p id="hintMessage" class="hint-message">
+            Hint: The number is between 1 and 100.
+          </p>
+        </div>
+      </section>
+
+      <section class="history-card">
+        <div class="history-header">
+          <h3>Game History</h3>
+          <span id="historyCount">0 guesses recorded</span>
+        </div>
+        <ul id="historyList" class="history-list">
+          <li class="empty-state">No guesses yet. Your first guess will appear here.</li>
+        </ul>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
